@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BookBites — Searchable eBooks from Photos</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Library view -->
+<section id="library-view">
+  <header class="topbar">
+    <h1>📖 BookBites</h1>
+    <p class="subtitle">Turn photos of book pages into a searchable ebook</p>
+  </header>
+
+  <div class="panel">
+    <h2>New book</h2>
+    <form id="create-book-form">
+      <input type="text" id="book-title" placeholder="Book title" required>
+      <select id="book-lang">
+        <option value="eng" selected>English</option>
+        <option value="hin">Hindi</option>
+        <option value="deu">German</option>
+        <option value="fra">French</option>
+        <option value="spa">Spanish</option>
+      </select>
+      <button type="submit">Create</button>
+    </form>
+    <div class="or-divider">or</div>
+    <label class="upload-btn wide">
+      📄 Convert a PDF to an ebook
+      <input type="file" id="pdf-quick" accept=".pdf,application/pdf" multiple hidden>
+    </label>
+    <p class="hint">One click: the PDF becomes a searchable book. Pages with
+    real text are converted exactly; scanned pages go through OCR.</p>
+  </div>
+
+  <div class="panel">
+    <h2>Your books</h2>
+    <div id="book-list" class="book-list"></div>
+  </div>
+</section>
+
+<!-- Book / reader view -->
+<section id="book-view" hidden>
+  <header class="topbar reader-bar">
+    <button id="back-btn" class="ghost">← Library</button>
+    <h1 id="book-view-title"></h1>
+    <div class="spacer"></div>
+    <label class="upload-btn">
+      + Add pages (photos or PDF)
+      <input type="file" id="page-files" accept="image/*,.pdf,application/pdf" multiple hidden>
+    </label>
+    <a id="export-pdf" class="ghost" href="#" title="Download searchable PDF">⬇ PDF</a>
+  </header>
+
+  <div id="processing-banner" class="banner" hidden></div>
+
+  <div class="reader">
+    <aside class="sidebar">
+      <div class="search-box">
+        <input type="search" id="search-input"
+               placeholder="Search any word, phrase or sentence…" autocomplete="off">
+      </div>
+      <div id="search-summary" class="search-summary"></div>
+      <div id="search-results" class="search-results"></div>
+    </aside>
+
+    <main class="page-area">
+      <div class="page-nav">
+        <button id="prev-page" class="ghost">‹ Prev</button>
+        <span id="page-indicator">–</span>
+        <button id="next-page" class="ghost">Next ›</button>
+        <button id="delete-page" class="ghost danger" title="Delete this page">🗑 Delete page</button>
+      </div>
+      <div id="page-stage" class="page-stage">
+        <div id="page-wrap" class="page-wrap">
+          <img id="page-image" alt="Book page">
+          <div id="highlight-layer" class="highlight-layer"></div>
+        </div>
+        <div id="empty-state" class="empty-state">
+          Upload page photos to get started — they'll be cleaned up,
+          OCR'd, and become fully searchable.
+        </div>
+      </div>
+    </main>
+  </div>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>
